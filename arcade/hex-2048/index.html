@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><title>Hex 2048 — Offline Puzzle</title>
+<style>
+body{margin:0;background:#070b14;color:#f8fafc;font-family:ui-monospace,monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:12px}
+.bar{display:flex;gap:16px;font-size:13px}.bar b{color:#f59e0b}
+.grid{display:grid;grid-template-columns:repeat(4,72px);gap:8px;padding:12px;background:#111827;border:1px solid #1f2937;border-radius:14px}
+.c{width:72px;height:72px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;background:#1e293b;color:#f8fafc}
+button{background:#22d3ee;color:#041018;border:none;border-radius:8px;padding:8px 14px;font:700 13px ui-monospace,monospace;cursor:pointer}
+</style></head><body>
+<div class="bar"><span>HEX 2048</span><span>SCORE <b id="sc">0</b></span><span>BEST <b id="bs">0</b></span></div>
+<div id="g" class="grid"></div>
+<div style="display:flex;gap:8px"><button id="rst">New Game</button><button onclick="mv('L')">◀</button><button onclick="mv('U')">▲</button><button onclick="mv('D')">▼</button><button onclick="mv('R')">▶</button></div>
+<script>
+const colors={0:'#1e293b',2:'#334155',4:'#475569',8:'#0891b2',16:'#0284c7',32:'#2563eb',64:'#7c3aed',128:'#9333ea',256:'#db2777',512:'#e11d48',1024:'#d97706',2048:'#10b981'};
+let b=[],sc=0,bs=+localStorage.getItem('h2048_b')||0;document.getElementById('bs').textContent=bs;
+function add(){const e=[];b.forEach((v,i)=>{if(!v)e.push(i)});if(e.length)b[e[Math.floor(Math.random()*e.length)]]=Math.random()<.9?2:4}
+function render(){document.getElementById('sc').textContent=sc;if(sc>bs){bs=sc;localStorage.setItem('h2048_b',bs);document.getElementById('bs').textContent=bs}
+document.getElementById('g').innerHTML=b.map(v=>`<div class="c" style="background:${colors[v]||'#10b981'}">${v||''}</div>`).join('')}
+function slide(row){let a=row.filter(Boolean);for(let i=0;i<a.length-1;i++){if(a[i]===a[i+1]){a[i]*=2;sc+=a[i];a.splice(i+1,1)}}while(a.length<4)a.push(0);return a}
+function mv(d){const prev=b.join();for(let i=0;i<4;i++){let line=[];for(let j=0;j<4;j++){line.push(d==='L'?b[i*4+j]:d==='R'?b[i*4+3-j]:d==='U'?b[j*4+i]:b[(3-j)*4+i])}
+const out=slide(line);for(let j=0;j<4;j++){if(d==='L')b[i*4+j]=out[j];else if(d==='R')b[i*4+3-j]=out[j];else if(d==='U')b[j*4+i]=out[j];else b[(3-j)*4+i]=out[j]}}
+if(b.join()!==prev){add();render()}}
+function reset(){b=new Array(16).fill(0);sc=0;add();add();render()}
+window.addEventListener('keydown',e=>{const k={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[e.code];if(k){e.preventDefault();mv(k)}});
+document.getElementById('rst').onclick=reset;reset();
+</script></body></html>
