@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><title>Neon Snake — Offline Arcade</title>
+<style>
+body{margin:0;background:#070b14;color:#f8fafc;font-family:ui-monospace,monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:10px}
+.bar{display:flex;gap:14px;font-size:13px}.bar b{color:#22d3ee}
+canvas{background:#0f172a;border:1px solid #1e293b;border-radius:12px;max-width:92vw;max-height:70vh;touch-action:none}
+.btns{display:flex;gap:8px}button{background:#111827;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:8px 14px;font:700 13px ui-monospace,monospace;cursor:pointer}
+button.p{background:#10b981;color:#042014;border-color:#10b981}
+</style></head><body>
+<div class="bar"><span>NEON SNAKE</span><span>SCORE <b id="sc">0</b></span><span>BEST <b id="bs">0</b></span></div>
+<canvas id="c" width="400" height="400"></canvas>
+<div class="btns"><button class="p" id="go">Start / Restart</button><button id="l">◀</button><button id="u">▲</button><button id="d">▼</button><button id="r">▶</button></div>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),G=20,S=20;
+let snake,dir,ndir,food,score=0,best=+localStorage.getItem('ns_best')||0,tm;
+document.getElementById('bs').textContent=best;
+function spawn(){do{food={x:Math.floor(Math.random()*G),y:Math.floor(Math.random()*G)}}while(snake.some(s=>s.x===food.x&&s.y===food.y))}
+function reset(){clearInterval(tm);snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];dir=ndir={x:1,y:0};score=0;document.getElementById('sc').textContent=0;spawn();tm=setInterval(tick,110);draw()}
+function setD(x,y){if(dir.x===-x&&dir.y===-y)return;ndir={x,y}}
+function tick(){
+  dir=ndir;const h={x:(snake[0].x+dir.x+G)%G,y:(snake[0].y+dir.y+G)%G};
+  if(snake.some(s=>s.x===h.x&&s.y===h.y)){clearInterval(tm);return}
+  snake.unshift(h);
+  if(h.x===food.x&&h.y===food.y){score+=10;document.getElementById('sc').textContent=score;if(score>best){best=score;localStorage.setItem('ns_best',best);document.getElementById('bs').textContent=best}spawn()}else snake.pop();
+  draw();
+}
+function draw(){
+  ctx.fillStyle='#0f172a';ctx.fillRect(0,0,400,400);
+  ctx.fillStyle='#f59e0b';ctx.fillRect(food.x*S+3,food.y*S+3,S-6,S-6);
+  snake.forEach((s,i)=>{ctx.fillStyle=i?'#10b981':'#22d3ee';ctx.fillRect(s.x*S+2,s.y*S+2,S-4,S-4)});
+}
+window.addEventListener('keydown',e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1],KeyA:[-1,0],KeyD:[1,0],KeyW:[0,-1],KeyS:[0,1]}[e.code];if(m){e.preventDefault();setD(...m)}});
+document.getElementById('go').onclick=reset;document.getElementById('l').onclick=()=>setD(-1,0);document.getElementById('r').onclick=()=>setD(1,0);document.getElementById('u').onclick=()=>setD(0,-1);document.getElementById('d').onclick=()=>setD(0,1);
+reset();
+</script></body></html>
