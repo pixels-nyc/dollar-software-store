@@ -136,6 +136,79 @@ const CALCS = [
         `Scale Factor:       ${(t/o).toFixed(2)}x\nScaled Volume:      ${sc.toFixed(2)} cups (${(sc*16).toFixed(1)} tbsp / ${(sc*236.588).toFixed(0)} mL)\nOven Temp:          ${f}°F = ${((f-32)*5/9).toFixed(0)}°C`;
     },
   },
+  {
+    id: "hvac", label: "HVAC Superheat & CFM", slug: "tier1Hvac",
+    html: `<div class="calc-grid">
+      <div><label>Suction Line Temp (°F)</label><input id="hv_sl" type="number" value="54"></div>
+      <div><label>Evap Sat Temp (°F)</label><input id="hv_sat" type="number" value="42"></div>
+      <div><label>Cooling Tons</label><input id="hv_ton" type="number" step="0.5" value="3"></div>
+    </div><pre class="calc-out" id="c_out"></pre>`,
+    run() {
+      const sl = +document.getElementById("hv_sl").value || 54, sat = +document.getElementById("hv_sat").value || 42, ton = +document.getElementById("hv_ton").value || 3;
+      const sh = sl - sat, btu = ton * 12000, cfm = ton * 400;
+      const st = sh < 8 ? "LOW (floodback risk)" : sh <= 15 ? "OPTIMAL (fixed orifice/TXV target)" : "HIGH (undercharged / restricted)";
+      document.getElementById("c_out").textContent =
+        `Superheat:          ${sh.toFixed(1)} °F — ${st}\nCooling Capacity:   ${btu.toLocaleString()} BTU/hr\nTarget Airflow:     ${cfm.toFixed(0)} CFM (400 CFM/ton rule)`;
+    },
+  },
+  {
+    id: "regex", label: "Live Regex Tester", slug: "tier1Regex",
+    html: `<div class="calc-grid">
+      <div><label>Pattern</label><input id="rx_p" type="text" value="\\b[0-9]+\\.[0-9]{2}\\b"></div>
+      <div><label>Sample Text</label><input id="rx_t" type="text" value="Plans: $0.99, $1.99, $4.99 once"></div>
+    </div><pre class="calc-out" id="c_out"></pre>`,
+    run() {
+      try {
+        const rx = new RegExp(document.getElementById("rx_p").value || "", "g");
+        const m = [...(document.getElementById("rx_t").value || "").matchAll(rx)].map((x, i) => `#${i+1} @${x.index}: ${x[0]}`);
+        document.getElementById("c_out").textContent = m.length ? `Matches (${m.length}):\n` + m.join("\n") : "0 matches.";
+      } catch (e) { document.getElementById("c_out").textContent = "Regex Error: " + e.message; }
+    },
+  },
+  {
+    id: "obd2", label: "OBD-II Code Lookup", slug: "tier1Obd2",
+    html: `<div class="calc-grid">
+      <div><label>OBD-II Code</label><select id="ob_c"><option value="P0420">P0420 — Catalyst Efficiency Below Threshold</option><option value="P0171">P0171 — System Too Lean (Bank 1)</option><option value="P0300">P0300 — Random/Multiple Cylinder Misfire</option><option value="P0442">P0442 — EVAP Small Leak Detected</option><option value="P0128">P0128 — Coolant Thermostat Below Reg Temp</option></select></div>
+    </div><pre class="calc-out" id="c_out"></pre>`,
+    run() {
+      const db = {
+        P0420: "Likely: Aging catalytic converter, rear O2 sensor, or exhaust leak.\nSafe to drive short-term? Yes, unless flashing CEL.",
+        P0171: "Likely: Vacuum leak, dirty MAF sensor, weak fuel pump/filter.\nCheck: Short/Long Term Fuel Trim > +15% at idle.",
+        P0300: "Likely: Worn spark plugs/coils, vacuum leak, fuel injector.\nWARNING: Flashing CEL = stop driving to protect catalytic converter.",
+        P0442: "Likely: Loose/cracked gas cap, purge valve, or EVAP hose pinhole.\nFirst check: Tighten or replace gas cap, clear & re-drive.",
+        P0128: "Likely: Thermostat stuck open or faulty coolant temp sensor.\nSymptom: Slow cabin heat & temp gauge stays below midpoint."
+      };
+      const code = document.getElementById("ob_c").value;
+      document.getElementById("c_out").textContent = `${code}\n${db[code] || ""}`;
+    },
+  },
+  {
+    id: "sql", label: "SQL Index & Pagination", slug: "tier1Sql",
+    html: `<div class="calc-grid">
+      <div><label>Table</label><input id="sq_t" type="text" value="orders"></div>
+      <div><label>Page #</label><input id="sq_p" type="number" min="1" value="3"></div>
+      <div><label>Page Size</label><input id="sq_s" type="number" min="1" value="25"></div>
+    </div><pre class="calc-out" id="c_out"></pre>`,
+    run() {
+      const t = (document.getElementById("sq_t").value || "orders").replace(/[^a-zA-Z0-9_]/g, "");
+      const p = Math.max(1, +document.getElementById("sq_p").value || 1), s = Math.max(1, +document.getElementById("sq_s").value || 25);
+      document.getElementById("c_out").textContent =
+        `-- Keyset pagination (fast O(log n) vs OFFSET ${(p-1)*s}):\nSELECT * FROM ${t} WHERE id > :last_seen_id ORDER BY id ASC LIMIT ${s};\n-- Composite covering index:\nCREATE INDEX CONCURRENTLY idx_${t}_created_id ON ${t} (created_at DESC, id);`;
+    },
+  },
+  {
+    id: "docker", label: "Docker Compose Memory", slug: "tier1Docker",
+    html: `<div class="calc-grid">
+      <div><label>Host RAM (GB)</label><input id="dk_r" type="number" value="8"></div>
+      <div><label>App Replicas</label><input id="dk_n" type="number" min="1" value="3"></div>
+    </div><pre class="calc-out" id="c_out"></pre>`,
+    run() {
+      const ram = Math.max(1, +document.getElementById("dk_r").value || 8), n = Math.max(1, +document.getElementById("dk_n").value || 3);
+      const avail = Math.max(0.5, ram * 0.75), per = Math.floor((avail * 1024) / n);
+      document.getElementById("c_out").textContent =
+        `OS Reserve (25%):   ${(ram*0.25).toFixed(1)} GB\nPer-Replica Limit:  ${per}M (${n} replicas)\ncompose.yaml:\n  deploy:\n    resources:\n      limits:\n        memory: ${per}M`;
+    },
+  },
 ];
 
 function renderCalc(id) {
