@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Minesweeper Zero — Offline Classic</title>
+<style>
+body{margin:0;background:#070b14;color:#f8fafc;font-family:ui-monospace,monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(9,34px);gap:4px;padding:10px;background:#111827;border:1px solid #1f2937;border-radius:12px}
+.c{width:34px;height:34px;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font:700 14px ui-monospace,monospace;cursor:pointer}
+.c.open{background:#0b1120;border-color:#1e293b}.c.mine{background:#f43f5e}
+button.p{background:#22d3ee;color:#041018;border:none;border-radius:8px;padding:8px 14px;font:700 13px ui-monospace,monospace;cursor:pointer}
+</style></head><body>
+<div>MINESWEEPER ZERO · <b id="st" style="color:#10b981">10 MINES</b></div>
+<div id="g" class="grid"></div>
+<div style="display:flex;gap:8px"><button class="p" id="rst">New Board</button><button class="p" id="flg" style="background:#334155;color:#f8fafc">Flag Mode: OFF</button></div>
+<script>
+const N=9,M=10;let mines,open,flags,over,flagMode=false;
+function init(){mines=new Set();while(mines.size<M)mines.add(Math.floor(Math.random()*N*N));open=new Set();flags=new Set();over=false;document.getElementById('st').textContent='10 MINES';render()}
+function nbrs(i){const r=Math.floor(i/N),c=i%N,o=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const nr=r+dr,nc=c+dc;if(nr>=0&&nr<N&&nc>=0&&nc<N)o.push(nr*N+nc)}return o}
+function reveal(i){if(over||open.has(i)||flags.has(i))return;if(mines.has(i)){over=true;mines.forEach(m=>open.add(m));document.getElementById('st').textContent='BOOM — TRY AGAIN';render();return}
+const q=[i];while(q.length){const u=q.pop();if(open.has(u))continue;open.add(u);const cnt=nbrs(u).filter(x=>mines.has(x)).length;if(!cnt)nbrs(u).forEach(x=>{if(!open.has(x))q.push(x)})}
+if(open.size===N*N-M){over=true;document.getElementById('st').textContent='BOARD CLEARED!'}render()}
+function render(){const g=document.getElementById('g');g.innerHTML='';for(let i=0;i<N*N;i++){const b=document.createElement('button');b.className='c'+(open.has(i)?(mines.has(i)?' open mine':' open'):'');
+if(open.has(i)){const cnt=nbrs(i).filter(x=>mines.has(x)).length;b.textContent=mines.has(i)?'✕':(cnt||'')}else if(flags.has(i))b.textContent='⚑';
+b.onclick=()=>{if(flagMode){if(!open.has(i)){flags.has(i)?flags.delete(i):flags.add(i);render()}}else reveal(i)};
+b.oncontextmenu=(e)=>{e.preventDefault();if(!open.has(i)){flags.has(i)?flags.delete(i):flags.add(i);render()}};g.appendChild(b)}}
+document.getElementById('rst').onclick=init;document.getElementById('flg').onclick=(e)=>{flagMode=!flagMode;e.target.textContent='Flag Mode: '+(flagMode?'ON':'OFF')};init();
+</script></body></html>
