@@ -1,0 +1,30 @@
+{
+  "publisher": "Dollar Software Co.",
+  "support_email": "pixelsbyparada@gmail.com",
+  "privacy_policy_url": "https://pixels-nyc.github.io/dollar-software-privacy/",
+  "suite_pass_url": "https://www.patreon.com/",
+  "suite_pass_price": "$4.99 Once (All 12 Android APKs + Both CWS Pro Keys)",
+  "stores": {
+    "amazon_appstore": "https://www.amazon.com/s?k=Dollar+Software+Co.",
+    "samsung_galaxy_store": "https://galaxystore.samsung.com/",
+    "itch_io": "https://itch.io/",
+    "chrome_web_store": "https://chromewebstore.google.com/"
+  },
+  "checkout_links": {
+    "suite_all_12": "https://www.patreon.com/",
+    "cws_localkit_pro": "https://www.patreon.com/",
+    "cws_exif_pro": "https://www.patreon.com/",
+    "tier1LinuxGuide": "https://www.amazon.com/s?k=Linux+Git+Pocket+Guide+Dollar+Software",
+    "tier1Exif": "https://www.amazon.com/s?k=Zero-Net+EXIF+Cleaner+Dollar+Software",
+    "tier2Receipt": "https://www.amazon.com/s?k=Offline+Receipt+Snapper+Dollar+Software",
+    "tier3LocalKit": "https://www.amazon.com/s?k=LocalKit+Dev+Pocket+Dollar+Software",
+    "tier1HamRadio": "https://www.amazon.com/s?k=Ham+Radio+Reference+Guide+Dollar+Software",
+    "tier1Electrical": "https://www.amazon.com/s?k=Electrical+Wiring+Pocket+Guide+Dollar+Software",
+    "tier1FirstAid": "https://www.amazon.com/s?k=Wilderness+First+Aid+Guide+Dollar+Software",
+    "tier1Excel": "https://www.amazon.com/s?k=Excel+Formulas+Pocket+Guide+Dollar+Software",
+    "tier1Morse": "https://www.amazon.com/s?k=Morse+Code+Cheat+Sheet+Dollar+Software",
+    "tier1Guitar": "https://www.amazon.com/s?k=Guitar+Chords+Pocket+Chart+Dollar+Software",
+    "tier1Knots": "https://www.amazon.com/s?k=Essential+Knots+Pocket+Guide+Dollar+Software",
+    "tier1Cooking": "https://www.amazon.com/s?k=Cooking+Substitutions+Guide+Dollar+Software"
+  }
+}

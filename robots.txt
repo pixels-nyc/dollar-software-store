@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pixels-nyc.github.io/dollar-software-store/sitemap.xml
