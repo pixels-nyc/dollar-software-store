@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Offline Micro-Arcade — Dollar Software Co.</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header style="padding:28px 0 18px;">
+      <div class="pill">100% OFFLINE · ZERO ADS · ZERO TRACKING</div>
+      <h1 style="margin:10px 0 6px;">Dollar Software Co. — Offline Micro-Arcade</h1>
+      <p class="sub">Play all 6 instant HTML5 micro-games right in your browser, or grab the complete offline 6-Game Pack ($2.99 once) for airplane mode forever.</p>
+      <div class="cta-row" style="justify-content:flex-start;margin-top:12px;">
+        <a id="buyArcade" class="btn primary" href="../index.html#catalog">Get Offline 6-Game Bundle ($2.99 Once)</a>
+        <a class="btn ghost" href="../index.html">← Back to 13 Free Offline Calculators</a>
+      </div>
+    </header>
+    <section class="app-grid" id="arcadeGrid"></section>
+  </main>
+  <script>
+    const GAMES = [
+      { slug: "orbit-drift", name: "Orbit Drift", desc: "One-thumb vector gravity arcade. Sling across orbits, chain combos, dodge red debris." },
+      { slug: "hex-signal", name: "Hex Signal", desc: "Daily & endless 5x5 signal-grid toggle puzzle with par medals and local streaks." },
+      { slug: "neon-snake", name: "Neon Snake", desc: "Wrap-around neon vector snake with local best-score persistence." },
+      { slug: "hex-2048", name: "Hex 2048", desc: "Dark-obsidian 2048 tile merge puzzle with keyboard & touch buttons." },
+      { slug: "minesweeper-zero", name: "Minesweeper Zero", desc: "Ad-free 9x9 classic Minesweeper with tap-flag mode." },
+      { slug: "brick-pulse", name: "Brick Pulse", desc: "60 FPS neon paddle breaker with smooth touch/mouse tracking." },
+    ];
+    document.getElementById("arcadeGrid").innerHTML = GAMES.map(g => `
+      <div class="app-card">
+        <div>
+          <div class="app-top"><div class="app-title">${g.name}</div><span class="price">PLAY FREE</span></div>
+          <div class="sub" style="margin-bottom:6px">HTML5 Canvas · 0 Trackers</div>
+          <p class="app-desc">${g.desc}</p>
+        </div>
+        <div class="app-actions">
+          <a class="btn primary" href="./${g.slug}/index.html">Play Now</a>
+        </div>
+      </div>`).join("");
+    fetch("../checkout_config.json").then(r=>r.json()).then(c=>{
+      const u = (c.checkout_links && c.checkout_links.arcade_6pack) || c.suite_pass_url;
+      if (u && u !== "#catalog") document.getElementById("buyArcade").href = u;
+    }).catch(()=>{});
+  </script>
+</body>
+</html>
