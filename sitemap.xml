@@ -1,4 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pixels-nyc.github.io/dollar-software-store/</loc><priority>1.0</priority></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/arcade/</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/arcade/orbit-drift/</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/arcade/hex-signal/</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/arcade/neon-snake/</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/arcade/hex-2048/</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/arcade/minesweeper-zero/</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/arcade/brick-pulse/</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/tools/ham.html</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/tools/elec.html</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/tools/burn.html</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/tools/excel.html</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/tools/morse.html</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/tools/guitar.html</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/tools/knots.html</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/tools/cook.html</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/tools/hvac.html</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/tools/regex.html</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/tools/obd2.html</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/tools/sql.html</loc></url>
+  <url><loc>https://pixels-nyc.github.io/dollar-software-store/tools/docker.html</loc></url>
 </urlset>
